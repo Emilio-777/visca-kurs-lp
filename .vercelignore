@@ -1,0 +1,18 @@
+# Zugangsdaten: nie hochladen
+.env
+.env.local
+.env.*.local
+
+# Werkstatt: bleibt lokal
+entwurf/
+sicherung-*/
+KONZEPT-*.md
+
+node_modules/
+.vercel/
+.netlify/
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
+*.log

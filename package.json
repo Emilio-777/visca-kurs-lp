@@ -1,0 +1,10 @@
+{
+  "name": "visca-kurs-lp",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
