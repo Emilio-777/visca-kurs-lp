@@ -59,12 +59,10 @@
 .wc-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 14px; border-radius: 8px; }
 .wc-g span { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); } .wc-g img { display: block; width: 100%; height: auto; }
 .wc-g em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 20px; color: #fff; background: rgba(6, 8, 18, .8); }
-.wc-s { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 20px; max-width: 760px; margin: 36px auto 0; padding: 14px 12px; border: 1px solid rgba(170, 190, 255, .32); border-radius: 18px; font-size: 14px; color: #d6def5; background: linear-gradient(100deg, #1b2a78, #3b1f86); box-shadow: 0 0 70px -14px rgba(99, 102, 241, .8); }
-.wc-s b { font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: #fff; } .wc-s s { color: #c3b9ee; text-decoration-color: #fb7185; text-decoration-thickness: 2px; }
-@media (min-width: 768px) { .wc > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; padding: 18px; align-items: center; } .wc-s { gap: 6px 26px; padding: 16px 22px; font-size: 15px; } .wc-s b { font-size: 23px; } }
+@media (min-width: 768px) { .wc > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; padding: 18px; align-items: center; } }
 @media (min-width: 960px) {
   .wc > li { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 32px; padding: 22px 30px 22px 22px; }
-  .wc-t h3 { font-size: 26px; } .wc-n { font-size: 48px; } .wc-t p { font-size: 16px; } .wc-t li { font-size: 14px; } .wc-g { gap: 10px; margin-top: 16px; } .wc-s { margin-top: 48px; }
+  .wc-t h3 { font-size: 26px; } .wc-n { font-size: 48px; } .wc-t p { font-size: 16px; } .wc-t li { font-size: 14px; } .wc-g { gap: 10px; margin-top: 16px; }
 }
 
 /* Academy-Vorschau */
@@ -93,8 +91,8 @@
 /* Jannik */
 .jt { background: var(--bg-2); padding-top: 8px; }
 .jt-c { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: #0b0e19; border: 1px solid rgba(170, 190, 255, .24); box-shadow: 0 40px 110px -50px rgba(80, 95, 255, .8); }
-.jt-f { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #171a24; }
-.jt-f img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.jt-f { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: radial-gradient(ellipse 75% 70% at 50% 38%, #5b6fe0, #34308a 55%, #171a38); }
+.jt-f img { position: absolute; left: 0; top: 14px; width: 100%; height: calc(100% - 14px); object-fit: contain; object-position: 50% 100%; }
 .jt-f::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0b0e19, transparent 34%); }
 .jt-x { padding: 6px 20px 22px; }
 .jt-x .eyebrow { margin-bottom: 6px; text-align: left; }
@@ -107,9 +105,9 @@
 .jt-b p { margin: 0 0 14px; font-size: 13px; color: #aeb7cb; text-align: center; }
 .jt-b ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; }
 .jt-b li { display: grid; place-items: center; height: 34px; }
-.jt-b img { width: auto; max-width: 100%; height: auto; max-height: var(--h); opacity: .85; }
+.jt-b img { width: auto; max-width: 72%; height: auto; max-height: calc(var(--h) * .72); opacity: .85; }
 @media (min-width: 760px) {
-  .jt-c { grid-template-columns: 330px minmax(0, 1fr); } .jt-f { aspect-ratio: auto; min-height: 320px; } .jt-f img { position: absolute; inset: 0; } .jt-f::after { background: linear-gradient(270deg, #0b0e19, transparent 26%); }
+  .jt-c { grid-template-columns: 330px minmax(0, 1fr); } .jt-f { aspect-ratio: auto; min-height: 320px; } .jt-f img { object-fit: cover; } .jt-f::after { background: linear-gradient(270deg, #0b0e19, transparent 26%); }
   .jt-x { padding: 34px 34px 30px 26px; } .jt-x li b { font-size: 23px; } .jt-x li span { font-size: 13px; }
   .jt-b { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 30px; padding: 20px 30px; } .jt-b p { margin: 0; white-space: nowrap; } .jt-b ul { display: flex; justify-content: space-between; align-items: center; gap: 24px; } .jt-b li { flex: 0 1 auto; min-width: 0; } .jt-b img { max-width: 118px; }
 }
