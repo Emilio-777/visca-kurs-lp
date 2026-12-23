@@ -1,9 +1,9 @@
 /* VISCA Videokurs: Pop-up (Formular oder Video mit Formular) und Eintragung.
 
    Das Formular gibt es einmal. Es steht am Seitenende und wird beim Oeffnen ins Pop-up verschoben,
-   beim Schliessen zurueck. Eingaben und Erfolgszustand bleiben so ueberall gleich.
+   beim Schliessen zurueck. Eingaben bleiben so ueberall gleich.
 
-   Erfolg erscheint NUR, wenn /api/kurs-lead mit { ok: true } antwortet (Brevo hat eingetragen).
+   Zur Danke-Seite (danke.html) geht es NUR, wenn /api/kurs-lead mit { ok: true } antwortet (Brevo hat eingetragen).
    Lokale Testhilfen (nur auf localhost): ?test=ok simuliert Erfolg, ?fail=1 simuliert einen Fehler. */
 (function () {
   'use strict';
@@ -67,7 +67,7 @@
   /* ---------- Formular: Name, Shop-URL, geschäftliche E-Mail ---------- */
   var form = $('#kurs-form');
   var alertBox = $('#k-alert'), btn = $('#k-submit');
-  var success = $('#k-success'), label = $('.btn-label', btn), btnText = label.textContent;
+  var label = $('.btn-label', btn), btnText = label.textContent;
 
   var normShop = function (v) {
     v = (v || '').replace(/\s+/g, '');
@@ -98,6 +98,9 @@
     label.textContent = on ? 'Wird freigeschaltet …' : btnText;
   };
 
+  // Zurueck von der Danke-Seite: Button wieder freigeben
+  window.addEventListener('pageshow', function (e) { if (e.persisted) setLoading(false); });
+
   var send = function (payload) {
     if (isLocal && params.get('fail') === '1') return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('Testfehler (?fail=1)')); }, 600); });
     if (isLocal && params.get('test') === 'ok') return new Promise(function (r) { setTimeout(function () { r({ ok: true, test: true }); }, 600); });
@@ -127,18 +130,14 @@
     if (firstBad) { firstBad.focus(); return; }
     if ($('#k-company').value) return; // Honeypot
 
+    var lead = { name: $('#k-name').value.trim(), shopUrl: $('#k-shop').value.trim(), email: $('#k-email').value.trim() };
     setLoading(true);
-    send({
-      name: $('#k-name').value.trim(),
-      shopUrl: $('#k-shop').value.trim(),
-      email: $('#k-email').value.trim(),
-      company: $('#k-company').value
-    }).then(function (res) {
-      form.hidden = true;
-      success.hidden = false;
-      success.focus({ preventScroll: true });
+    send({ name: lead.name, shopUrl: lead.shopUrl, email: lead.email, company: $('#k-company').value }).then(function () {
+      // Fuer die Brand-Check-Seite: gleicher Speicherplatz wie im Growth-Analyse-Formular (Visca LP, app.js).
+      // Bleibt nur in diesem Tab und gilt nur, wenn beide Seiten unter derselben Domain liegen.
+      try { sessionStorage.setItem('visca_lead', JSON.stringify({ name: lead.name, email: lead.email, shopUrl: lead.shopUrl, source: 'videokurs' })); } catch (e) { /* privates Fenster */ }
       if (window.dataLayer) window.dataLayer.push({ event: 'videokurs_signup' });
-      if (res && res.test && window.console) console.info('[Videokurs] Testmodus: Erfolg simuliert (?test=ok), nichts gesendet.');
+      location.href = CFG.thanksPage || 'danke.html';
     }).catch(function (er) {
       setLoading(false);
       alertBox.innerHTML = er && er.code === 'validation'

@@ -30,23 +30,30 @@ const routes = {
   '/api/kurs-lead': require('./api/kurs-lead'),
 };
 
-const PAGE_FILES = new Set(['/index.html', '/styles.css', '/kurs.css', '/kurs.js', '/config.js']);
+// Nur lokal: Brand-Check-Seite aus dem Nachbarprojekt "Visca LP" unter /visca-lp/, damit der ganze Weg testbar ist.
+// Ohne deren API: eine lokale Testbuchung aendert nichts in Brevo.
+const LP_ROOT = path.join(ROOT, '..', 'Visca LP');
+const LP_FILES = new Set(['/index.html', '/brand-check.html', '/danke.html', '/app.js', '/config.js', '/styles.css']);
+
+const PAGE_FILES = new Set(['/index.html', '/danke.html', '/danke.js', '/styles.css', '/kurs.css', '/kurs.js', '/config.js']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
-function isServable(urlPath) {
+function isServable(urlPath, files = PAGE_FILES) {
   if (urlPath.split('/').some((seg) => seg.startsWith('.'))) return false;
-  if (PAGE_FILES.has(urlPath)) return true;
+  if (files.has(urlPath)) return true;
   return urlPath.startsWith('/assets/') && Object.prototype.hasOwnProperty.call(MIME, path.extname(urlPath).toLowerCase());
 }
 
 function serveStatic(req, res, urlPath) {
   if (urlPath === '/') urlPath = '/index.html';
-  const file = path.normalize(path.join(ROOT, urlPath));
-  if (!file.startsWith(ROOT + path.sep) || !isServable(urlPath)) return notFound(res);
+  let root = ROOT, files = PAGE_FILES;
+  if (urlPath.startsWith('/visca-lp/')) { root = LP_ROOT; files = LP_FILES; urlPath = urlPath.slice(9); if (urlPath === '/') urlPath = '/index.html'; }
+  const file = path.normalize(path.join(root, urlPath));
+  if (!file.startsWith(root + path.sep) || !isServable(urlPath, files)) return notFound(res);
   const ext = path.extname(file).toLowerCase();
   // Videos mit Range-Anfragen ausliefern (Safari/iOS spielt MP4 sonst nicht ab)
   if (ext === '.mp4' || ext === '.webm') return serveVideo(req, res, file, MIME[ext]);

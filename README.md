@@ -6,6 +6,7 @@ Eigenstaendige Landingpage fuer den kostenlosen Influencer-Performance-Kurs.
 - Aussehen: `kurs.css` (Kurs), `styles.css` (Grunddesign)
 - Einstiegsvideo: `config.js`
 - Pop-up und Formular: `kurs.js`
+- Danke-Seite: `danke.html`, Ziel des Growth-Analyse-Buttons in `config.js`
 - Eintragung in Brevo: `api/kurs-lead.js`
 
 Lokal starten: `node server.js`, dann http://localhost:5174/
