@@ -21,6 +21,24 @@
     fades.forEach(function (el) { io.observe(el); });
   } else fades.forEach(function (el) { el.classList.add('is-visible'); });
 
+  /* ---------- Stumme Vorschau-Schleife in der Videobox ----------
+     Laedt erst nach der Seite. Bis dahin (und bei reduzierter Bewegung, Datensparmodus oder blockiertem Autoplay) bleibt das Thumbnail stehen. */
+  var vt = $('.vt'), vtSichtbar = false;
+  var vtSync = function () {
+    if (!vt || !vt.src) return;
+    if (vtSichtbar && !document.documentElement.classList.contains('is-locked')) { var r = vt.play(); if (r) r.catch(function () {}); }
+    else vt.pause();
+  };
+  if (vt && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    vt.muted = true;
+    vt.addEventListener('playing', function () { vt.classList.add('laeuft'); }, { once: true });
+    var vtStart = function () {
+      vt.src = vt.dataset.src;
+      new IntersectionObserver(function (e) { vtSichtbar = e[e.length - 1].isIntersecting; vtSync(); }, { threshold: .15 }).observe(vt);
+    };
+    if (document.readyState === 'complete') vtStart(); else window.addEventListener('load', vtStart);
+  }
+
   /* ---------- Pop-up ---------- */
   var modal = $('#kurs-modal'), card = $('#kurs-form-card'), home = $('#kurs-anmeldung');
   var slot = $('#modal-form'), videoBox = $('#modal-video');
@@ -52,6 +70,7 @@
       videoBox.hidden = !withVideo;
       if (withVideo) showVideo();
       document.documentElement.classList.add('is-locked');
+      vtSync();
       modal.showModal();
       modal.scrollTop = 0;
     });
@@ -62,6 +81,7 @@
     home.appendChild(card);
     home.style.minHeight = '';
     document.documentElement.classList.remove('is-locked');
+    vtSync();
   });
 
   /* ---------- Formular: Name, Shop-URL, geschäftliche E-Mail ---------- */

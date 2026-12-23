@@ -21,8 +21,7 @@
 .st b { display: block; font-size: 18px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; white-space: nowrap; }
 .st span { font-size: 11.5px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
 .st s { font-size: .68em; font-weight: 500; color: rgba(255, 255, 255, .75); text-decoration-color: #fb7185; text-decoration-thickness: 2px; }
-.st .pr { background: linear-gradient(140deg, #274b9f, #5b2db0); border-color: rgba(167, 139, 250, .55); }
-.st .pr span { color: rgba(255, 255, 255, .9); }
+.st .pr { border-color: rgba(167, 139, 250, .38); }
 @media (min-width: 768px) { .st b { font-size: 23px; } .st span { font-size: 12.5px; } }
 @media (max-width: 359px) { .st b { font-size: 16px; } }
 
@@ -32,12 +31,16 @@
 .eb-w img { width: 100%; max-width: none; }
 .vv { container-type: inline-size; position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #0c0c0d; cursor: pointer; box-shadow: 0 0 0 1px rgba(191, 205, 255, .5), 0 0 70px rgba(88, 101, 255, .55), 0 30px 70px rgba(0, 0, 0, .8); }
 .vv img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.vt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.vt.laeuft { opacity: 1; }
 .vv:hover img { transform: scale(1.025); }
 .vv:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 .vp { position: absolute; left: 50%; top: 50%; width: 13cqw; height: 13cqw; margin: -6.5cqw 0 0 -6.5cqw; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.6cqw rgba(255, 255, 255, .2), 0 2cqw 6cqw rgba(0, 0, 0, .6); transition: transform .2s; }
 .vp::after { content: ""; position: absolute; left: 4.9cqw; top: 3.8cqw; border: solid transparent; border-width: 2.7cqw 0 2.7cqw 4.4cqw; border-left-color: #0b1222; }
 .vv:hover .vp { transform: scale(1.07); }
 #hero .kh, #hero .btn-cta, #hero .micro-row { position: relative; z-index: 2; }
+/* Umlaufende Lichtlinie am CTA aus: weniger Ablenkung im Einstieg */
+.hero-v2 .btn-cta::before, .hero-v2 .btn-cta::after { content: none; }
 #hero .micro-copy { color: #c5cbdb; }
 @media (max-width: 767px) { .eb-w { width: 880px; } }
 
@@ -200,8 +203,6 @@ html.is-locked { overflow: hidden; }
 .has-video .form-modal-close { top: 5px; right: 8px; width: 36px; height: 36px; }
 
 /* Kurs-Paket (Box und Academy): Kopfzeile des Formulars auf dem Handy, klein ueber dem Fahrplan */
-.kp { display: block; width: 168px; height: auto; margin: 0 auto 16px; filter: drop-shadow(0 14px 30px rgba(90, 100, 255, .45)); }
-@media (min-width: 768px) { .kp { width: 220px; margin-bottom: 20px; } }
 @media (max-width: 759px) {
   .fp-l > div { grid-template-columns: auto 1fr auto; column-gap: 11px; padding: 11px 16px 11px 12px; }
   .fm .fp-l > div { padding-right: 58px; }
