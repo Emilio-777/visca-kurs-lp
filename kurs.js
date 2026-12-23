@@ -29,11 +29,12 @@
     if (vtSichtbar && !document.documentElement.classList.contains('is-locked')) { var r = vt.play(); if (r) r.catch(function () {}); }
     else vt.pause();
   };
-  if (vt && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+  var vtSrc = (CFG.courseIntroVideo || {}).src;
+  if (vt && vtSrc && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     vt.muted = true;
     vt.addEventListener('playing', function () { vt.classList.add('laeuft'); }, { once: true });
     var vtStart = function () {
-      vt.src = vt.dataset.src;
+      vt.src = vtSrc;
       new IntersectionObserver(function (e) { vtSichtbar = e[e.length - 1].isIntersecting; vtSync(); }, { threshold: .15 }).observe(vt);
     };
     if (document.readyState === 'complete') vtStart(); else window.addEventListener('load', vtStart);
@@ -47,7 +48,8 @@
     var v = CFG.courseIntroVideo || {}, el;
     if (v.src) {
       el = document.createElement('video');
-      el.src = v.src; el.controls = true; el.autoplay = true; el.playsInline = true;
+      el.src = v.src; el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; el.disablePictureInPicture = true;
+      el.poster = $('.vv img').src;
       if (v.poster) el.poster = v.poster;
     } else if (v.vimeo) {
       el = document.createElement('iframe');
